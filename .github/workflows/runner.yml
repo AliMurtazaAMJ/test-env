@@ -1,0 +1,114 @@
+name: AdsPower QA Runner
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: windows-latest
+    timeout-minutes: 370
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Tailscale
+        run: |
+          $installer = "$env:TEMP\tailscale-setup.exe"
+          Invoke-WebRequest -Uri "https://pkgs.tailscale.com/stable/tailscale-setup-latest.exe" -OutFile $installer
+          Start-Process -FilePath $installer -ArgumentList "/S" -Wait
+
+      - name: Connect Tailscale
+        shell: cmd
+        run: |
+          "C:\Program Files\Tailscale\tailscale.exe" up --authkey=${{ secrets.TAILSCALE_AUTH_KEY }}
+
+      - name: Enable RDP
+        run: |
+          Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name "fDenyTSConnections" -Value 0
+          Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
+
+      - name: Create CloudUser
+        run: |
+          $password = ConvertTo-SecureString "CloudRDP2026!#" -AsPlainText -Force
+          New-LocalUser -Name "CloudUser" -Password $password -Description "RDP Admin User" -ErrorAction SilentlyContinue
+          Add-LocalGroupMember -Group "Administrators" -Member "CloudUser" -ErrorAction SilentlyContinue
+          Add-LocalGroupMember -Group "Remote Desktop Users" -Member "CloudUser" -ErrorAction SilentlyContinue
+
+      - name: Install Python
+        run: |
+          $py = "$env:TEMP\python-3.13.17-amd64.exe"
+          Invoke-WebRequest -Uri "https://www.python.org/ftp/python/3.13.17/python-3.13.17-amd64.exe" -OutFile $py
+          Start-Process -FilePath $py -ArgumentList "/quiet InstallAllUsers=1 PrependPath=1 Include_test=0 Include_launcher=1" -Wait
+          $env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
+          $python = (Get-Command python).Source
+          [IO.File]::WriteAllText("$env:TEMP\python-exe.txt", $python)
+          & $python --version
+
+      - name: Install Python dependencies
+        run: |
+          $python = (Get-Content "$env:TEMP\python-exe.txt" -Raw).Trim()
+          & $python -m pip install --upgrade pip
+          & $python -m pip install -r "${{ github.workspace }}\requirements.txt"
+
+      - name: Install AdsPower
+        run: |
+          $fallback = "8.9.23"
+          $ver = $null
+          try {
+            $html = (Invoke-WebRequest -Uri "https://www.adspower.com/download" -UseBasicParsing -TimeoutSec 30).Content
+            $hits = [regex]::Matches($html, 'software/win64-global/(\d+\.\d+\.\d+)/AdsPower-Global-\1-x64\.exe')
+            $vers = $hits | ForEach-Object { [version]$_.Groups[1].Value } | Sort-Object -Unique
+            if ($vers) { $ver = $vers[-1].ToString() }
+          } catch {
+            Write-Host "latest-version lookup failed: $($_.Exception.Message)"
+          }
+          if (-not $ver) { $ver = $fallback }
+          Write-Host "Installing AdsPower $ver"
+          $installer = "$env:TEMP\AdsPower-Global-$ver-x64.exe"
+          Invoke-WebRequest -Uri "https://version-v2.adspower.net/software/win64-global/$ver/AdsPower-Global-$ver-x64.exe" -OutFile $installer
+          Start-Process -FilePath $installer -ArgumentList "/S" -Wait
+
+      - name: Deploy app
+        run: |
+          New-Item -ItemType Directory -Force -Path "C:\adspower-qa" | Out-Null
+          Copy-Item -Path "${{ github.workspace }}\*" -Destination "C:\adspower-qa" -Recurse -Force
+          New-Item -ItemType Directory -Force -Path "C:\adspower-qa\state" | Out-Null
+
+      - name: Open server port
+        run: |
+          if (-not (Get-NetFirewallRule -DisplayName "AdsPower QA 8008" -ErrorAction SilentlyContinue)) {
+            New-NetFirewallRule -DisplayName "AdsPower QA 8008" -Direction Inbound -Protocol TCP -LocalPort 8008 -Action Allow | Out-Null
+          }
+
+      - name: Start QA server
+        run: |
+          $python = (Get-Content "$env:TEMP\python-exe.txt" -Raw).Trim()
+          Start-Process -FilePath $python -ArgumentList "server.py --host 0.0.0.0 --port 8008" -WorkingDirectory "C:\adspower-qa" -WindowStyle Hidden
+          $ok = $false
+          for ($i = 0; $i -lt 30; $i++) {
+            try {
+              $r = Invoke-RestMethod -Uri "http://127.0.0.1:8008/api/status" -TimeoutSec 3
+              if ($r.job) { $ok = $true; break }
+            } catch {}
+            Start-Sleep -Seconds 2
+          }
+          if (-not $ok) { throw "QA server did not come up on 8008" }
+
+      - name: Output connection details
+        run: |
+          $ip = & "C:\Program Files\Tailscale\tailscale.exe" ip -4
+          Write-Host "====================================="
+          Write-Host ("RDP IP: {0}" -f $ip)
+          Write-Host ("Web UI: http://{0}:8008" -f $ip)
+          Write-Host "Username: CloudUser"
+          Write-Host "Password: CloudRDP2026!#"
+          Write-Host "====================================="
+          Write-Host "AdsPower is installed but NOT started."
+          Write-Host "1. RDP in as CloudUser and launch AdsPower from the Start Menu"
+          Write-Host "2. Log in with your AdsPower account"
+          Write-Host "3. Automation -> API -> enable Local API and copy the key"
+          Write-Host "4. Paste the key into the web UI (API base is 127.0.0.1:50325)"
+          Write-Host "====================================="
+
+      - name: Keep alive
+        run: Start-Sleep -Seconds 21600

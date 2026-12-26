@@ -1,0 +1,71 @@
+{
+  "api": {
+    "base": "http://127.0.0.1:50325",
+    "key": "e0f75075769f4fba5c023dd8bb31f06b00a30516b6c97a1e",
+    "ws_host": null
+  },
+  "runner": {
+    "count": 0,
+    "concurrency": 1,
+    "max_seconds": 300,
+    "proxy_timeout": 25,
+    "min_ads": 6,
+    "fb_retries": 2,
+    "max_profile_failures": 10,
+    "max_proxy_rejects": 50,
+    "keep_on_failure": false,
+    "no_reconcile": false,
+    "run_id": "",
+    "kernel_versions": "157,156,155,154",
+    "kernel_timeout": 900,
+    "session_min_seconds": 120,
+    "session_max_seconds": 300,
+    "read_pause_chance": 0.22,
+    "read_pause_min": 3,
+    "read_pause_max": 12,
+    "ad_stare_chance": 0.3,
+    "ad_stare_min": 6,
+    "ad_stare_max": 16
+  },
+  "qa": {
+    "target": "aboveinsider",
+    "targets": {
+      "aboveinsider": {
+        "fb_url": "https://www.facebook.com/people/Mr-hehe/61594304791316/",
+        "url": "https://insurance.aboveinsider.com/get-free-insurance/",
+        "site_host": "insurance.aboveinsider.com",
+        "link_text": null,
+        "hover_keys": "display-top,display-mid,display-bottom,anchor,auto,download",
+        "slow_scroll": false,
+        "min_seconds": 0,
+        "max_seconds": 300
+      },
+      "charmblessings": {
+        "fb_url": "https://www.facebook.com/charmblessings",
+        "url": "https://charmblessings.com/happy-birthday-wishes/",
+        "site_host": "charmblessings.com",
+        "link_text": null,
+        "hover_keys": "anchor",
+        "slow_scroll": true,
+        "min_seconds": 180,
+        "max_seconds": 300
+      }
+    },
+    "entry": "hub",
+    "hub_url": "https://sites.google.com/view/mymonetag/home",
+    "url": null,
+    "fb_url": null,
+    "site_host": null,
+    "link_text": null,
+    "hover_keys": null,
+    "slow_scroll": null,
+    "min_seconds": null,
+    "max_seconds": null,
+    "hover_min": null,
+    "hover_max": null,
+    "allow_no_proxy": false
+  },
+  "ui": {
+    "refresh_seconds": 5
+  }
+}

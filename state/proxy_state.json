@@ -1,0 +1,160 @@
+{
+ "blocked_ips": {},
+ "blocked_users": {},
+ "checked": {
+  "elk6lwlzyb-a267ec1d-5a30-4c62-a975-afe67d93d32c": {
+   "ip": "142.173.167.53",
+   "ok": true,
+   "reason": "ok",
+   "ts": 1795056193
+  },
+  "elk6lwlzyb-a3412aa1-7a58-493c-97e4-5f809256f61a": {
+   "ip": "68.96.194.12",
+   "ok": true,
+   "reason": "ok",
+   "ts": 1795056412
+  },
+  "elk6lwlzyb-a34245e2-90fe-44c6-9466-1739a816744e": {
+   "ip": "23.124.110.44",
+   "ok": true,
+   "reason": "ok",
+   "ts": 1795056596
+  },
+  "pwdqvueof6-a1d32922-4caa-4354-a280-bbf7b5973432": {
+   "ip": "208.207.211.59",
+   "ok": false,
+   "reason": "proxy=true",
+   "ts": 1794894749
+  },
+  "pwdqvueof6-a26242c1-c220-41cb-a683-250122e11ed1": {
+   "ip": "45.87.125.146",
+   "ok": true,
+   "reason": "ok",
+   "ts": 1794897804
+  },
+  "pwdqvueof6-a267ec1d-9bdb-4c0d-9042-85cfdd4a7f3e": {
+   "ip": "142.173.160.55",
+   "ok": true,
+   "reason": "ok",
+   "ts": 1794895372
+  },
+  "pwdqvueof6-a27e95b8-9139-490c-a730-9e03e3f4dfb8": {
+   "ip": "45.87.125.244",
+   "ok": true,
+   "reason": "ok",
+   "ts": 1794895554
+  },
+  "pwdqvueof6-a30d036f-be43-4185-abd3-869a6ad55464": {
+   "ip": "79.176.62.113",
+   "ok": true,
+   "reason": "ok",
+   "ts": 1794895150
+  },
+  "pwdqvueof6-a30f63bd-e907-4d90-b237-b2b63a04bb60": {
+   "ip": "188.221.248.34",
+   "ok": true,
+   "reason": "ok",
+   "ts": 1794896884
+  },
+  "pwdqvueof6-a312dadf-e39e-4dbd-bd74-bbbe030be567": {
+   "ip": "92.113.211.211",
+   "ok": false,
+   "reason": "proxy=true",
+   "ts": 1794895371
+  },
+  "pwdqvueof6-a3295a8d-ede6-4682-b533-f462548e3265": {
+   "ip": "35.147.83.128",
+   "ok": true,
+   "reason": "ok",
+   "ts": 1794897551
+  },
+  "pwdqvueof6-a32b9f84-f48a-41c2-b01a-ee5bd5f73e61": {
+   "ip": "76.39.125.104",
+   "ok": true,
+   "reason": "ok",
+   "ts": 1794896486
+  },
+  "pwdqvueof6-a32b9f8b-0558-4d47-a376-ae63edb1cab2": {
+   "ip": "162.235.215.188",
+   "ok": true,
+   "reason": "ok",
+   "ts": 1794894956
+  },
+  "pwdqvueof6-a32cc467-4f9e-4aba-8c9e-f66968b91934": {
+   "ip": "73.144.224.9",
+   "ok": true,
+   "reason": "ok",
+   "ts": 1794897836
+  },
+  "pwdqvueof6-a3313367-6ce2-4a27-b1fd-d7723a9f7c16": {
+   "ip": "95.134.155.41",
+   "ok": false,
+   "reason": "proxy=true",
+   "ts": 1794894754
+  },
+  "pwdqvueof6-a3313a0d-9f40-49d9-847a-749d82440b61": {
+   "ip": "78.105.99.75",
+   "ok": true,
+   "reason": "ok",
+   "ts": 1794896286
+  },
+  "pwdqvueof6-a3313a0e-1b5a-4a29-8ba5-070f67ab80a5": {
+   "ip": "78.105.186.152",
+   "ok": true,
+   "reason": "ok",
+   "ts": 1794897301
+  },
+  "pwdqvueof6-a3327427-a026-4dec-b51a-91445d3cf45c": {
+   "ip": null,
+   "ok": false,
+   "reason": "ipapi:bad json: Error 504: Gateway Timeout. The upstream server did not respond in tim",
+   "ts": 1794896283
+  },
+  "pwdqvueof6-a333a4b3-5393-461e-9420-3102d6e06f93": {
+   "ip": "65.111.10.197",
+   "ok": false,
+   "reason": "proxy=true",
+   "ts": 1794895370
+  },
+  "pwdqvueof6-a337b9bd-08d4-4ad3-9127-26cb34c2501a": {
+   "ip": "66.24.30.92",
+   "ok": true,
+   "reason": "ok",
+   "ts": 1794895762
+  },
+  "pwdqvueof6-a339c386-79cf-4f7f-bf6d-aaea9e9becd9": {
+   "ip": "45.3.48.98",
+   "ok": false,
+   "reason": "proxy=true",
+   "ts": 1794895370
+  },
+  "pwdqvueof6-a33e067e-c372-4fe6-a9d4-d61ce711fc9a": {
+   "ip": "66.214.47.236",
+   "ok": true,
+   "reason": "ok",
+   "ts": 1794894754
+  }
+ },
+ "counters": {
+  "profile_fail_streak": 0,
+  "proxy_reject_streak": 0
+ },
+ "seen_ips": {
+  "142.173.160.55": "pwdqvueof6-a267ec1d-9bdb-4c0d-9042-85cfdd4a7f3e",
+  "142.173.167.53": "elk6lwlzyb-a267ec1d-5a30-4c62-a975-afe67d93d32c",
+  "162.235.215.188": "pwdqvueof6-a32b9f8b-0558-4d47-a376-ae63edb1cab2",
+  "188.221.248.34": "pwdqvueof6-a30f63bd-e907-4d90-b237-b2b63a04bb60",
+  "23.124.110.44": "elk6lwlzyb-a34245e2-90fe-44c6-9466-1739a816744e",
+  "35.147.83.128": "pwdqvueof6-a3295a8d-ede6-4682-b533-f462548e3265",
+  "45.87.125.146": "pwdqvueof6-a26242c1-c220-41cb-a683-250122e11ed1",
+  "45.87.125.244": "pwdqvueof6-a27e95b8-9139-490c-a730-9e03e3f4dfb8",
+  "66.214.47.236": "pwdqvueof6-a33e067e-c372-4fe6-a9d4-d61ce711fc9a",
+  "66.24.30.92": "pwdqvueof6-a337b9bd-08d4-4ad3-9127-26cb34c2501a",
+  "68.96.194.12": "elk6lwlzyb-a3412aa1-7a58-493c-97e4-5f809256f61a",
+  "73.144.224.9": "pwdqvueof6-a32cc467-4f9e-4aba-8c9e-f66968b91934",
+  "76.39.125.104": "pwdqvueof6-a32b9f84-f48a-41c2-b01a-ee5bd5f73e61",
+  "78.105.186.152": "pwdqvueof6-a3313a0e-1b5a-4a29-8ba5-070f67ab80a5",
+  "78.105.99.75": "pwdqvueof6-a3313a0d-9f40-49d9-847a-749d82440b61",
+  "79.176.62.113": "pwdqvueof6-a30d036f-be43-4185-abd3-869a6ad55464"
+ }
+}

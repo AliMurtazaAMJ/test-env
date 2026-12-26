@@ -1,0 +1,16 @@
+=== starting run (pid 3285860) ===
+$ /usr/bin/python3 /home/amj/Documents/test-environment/qa_runner.py --api http://127.0.0.1:50325 --api-key *** --proxies /home/amj/Documents/test-environment/proxies.txt --target aboveinsider --count 0 --concurrency 1 --max-seconds 200 --proxy-timeout 25 --min-ads 6 --min-seconds 0 --fb-retries 2 --max-profile-failures 10 --max-proxy-rejects 50 --entry facebook --hover-keys display-top,display-mid,display-bottom,anchor,auto,download --url https://insurance.aboveinsider.com/get-free-insurance/ --fb-url https://www.facebook.com/people/Mr-hehe/61594304791316/ --site-host insurance.aboveinsider.com
+[07:43:12] 73219 proxies, workers=1, run=2611190743, kernels=155,154
+[07:43:12] 73219 proxies after blocked-user filter
+[07:43:13] qa-2611190743-001 190.2.141.12:9999: proxy OK ip=142.173.167.53 isp=RCN
+[07:43:14] qa-2611190743-001 190.2.141.12:9999: profile k1j7u846 created; running QA (ip=142.173.167.53)
+[07:46:46] qa-2611190743-001 190.2.141.12:9999: QA ok (6/6 ads)
+[07:46:51] qa-2611190743-001 190.2.141.12:9999: cleaned up profile k1j7u846 + proxy 1
+[07:46:52] qa-2611190743-002 190.2.141.12:9999: proxy OK ip=68.96.194.12 isp=Cox Communications Inc.
+[07:46:54] qa-2611190743-002 190.2.141.12:9999: profile k1j7uaxn created; running QA (ip=68.96.194.12)
+[07:49:51] qa-2611190743-002 190.2.141.12:9999: QA ok (6/6 ads)
+[07:49:55] qa-2611190743-002 190.2.141.12:9999: cleaned up profile k1j7uaxn + proxy 2
+[07:49:56] qa-2611190743-003 190.2.141.12:9999: proxy OK ip=23.124.110.44 isp=AT&T Enterprises, LLC
+[07:49:58] qa-2611190743-003 190.2.141.12:9999: profile k1j7udcy created; running QA (ip=23.124.110.44)
+=== stopping pid 3285860 ===
+=== finished rc=-15 ===

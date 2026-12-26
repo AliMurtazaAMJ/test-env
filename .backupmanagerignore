@@ -1,0 +1,5 @@
+# Backup Manager ignore patterns
+# One pattern per line (.gitignore syntax)
+
+*.pyc
+/state/qa_reports

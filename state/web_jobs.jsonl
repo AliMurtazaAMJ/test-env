@@ -1,0 +1,13 @@
+{"ts": 1794893256.862813, "mode": "dry_run", "pid": 2465455, "exit_code": 0, "started_at": 1794893255.142373, "finished_at": 1794893256.8622155}
+{"ts": 1794893270.9286368, "mode": "dry_run", "pid": 2465902, "exit_code": 0, "started_at": 1794893269.289651, "finished_at": 1794893270.9281185}
+{"ts": 1794893376.8736556, "mode": "dry_run", "pid": 2470029, "exit_code": 0, "started_at": 1794893374.8322904, "finished_at": 1794893376.8720996}
+{"ts": 1794893461.1519787, "mode": "cleanup", "pid": 2472721, "exit_code": 0, "started_at": 1794893455.1485672, "finished_at": 1794893461.150675}
+{"ts": 1794893904.3268168, "mode": "dry_run", "pid": 2488938, "exit_code": 0, "started_at": 1794893902.2682683, "finished_at": 1794893904.3252351}
+{"ts": 1794893917.2605777, "mode": "dry_run", "pid": 2489377, "exit_code": 0, "started_at": 1794893915.2575293, "finished_at": 1794893917.2598214}
+{"ts": 1794893951.760492, "mode": "run", "pid": 2489728, "exit_code": -15, "started_at": 1794893924.9034464, "finished_at": 1794893951.7597296}
+{"ts": 1794894143.4369369, "mode": "run", "pid": 2493446, "exit_code": -15, "started_at": 1794894024.533456, "finished_at": 1794894143.4358962}
+{"ts": 1794894704.5941331, "mode": "cleanup", "pid": 2519709, "exit_code": 0, "started_at": 1794894689.3488133, "finished_at": 1794894704.587032}
+{"ts": 1794894714.1152666, "mode": "dry_run", "pid": 2520177, "exit_code": 0, "started_at": 1794894710.5474675, "finished_at": 1794894714.1147842}
+{"ts": 1794897885.6021326, "mode": "run", "pid": 2520951, "exit_code": -15, "started_at": 1794894738.3753545, "finished_at": 1794897885.5990307}
+{"ts": 1795056171.350574, "mode": "dry_run", "pid": 3285765, "exit_code": 0, "started_at": 1795056170.2246172, "finished_at": 1795056171.3500955}
+{"ts": 1795056710.9216766, "mode": "run", "pid": 3285860, "exit_code": -15, "started_at": 1795056181.6841333, "finished_at": 1795056710.9208338}
